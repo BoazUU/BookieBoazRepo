@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bookie Boaz</title>
+    <link rel="stylesheet" href="home.css">
+    <script src="redirect.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Bookie Boaz</h1>
+    <p>Vakantie weddenschappen</p>
+    <button onclick="goTo('account.html')">Mijn account</button>
+    <button onclick="goTo('home.html')">Bets</button>
+</header>
+
+
+<div class="container">
+
+    <aside>
+        <h2>Events</h2>
+        <div id="events"></div>
+    </aside>
+
+
+    <main>
+        <h2>Wedstrijden</h2>
+        <div id="options"></div>
+    </main>
+
+
+    <section class="betslip">
+
+        <h2>Mijn inzet</h2>
+
+        <p id="selected">
+            Kies eerst een weddenschap
+        </p>
+
+
+        <input 
+            id="stake"
+            type="number"
+            placeholder="Aantal punten"
+        >
+
+
+        <button onclick="placeBet()">
+            Plaats bet
+        </button>
+
+    </section>
+
+</div>
+
+
+<script src="home.js"></script>
+
+</body>
+</html>
