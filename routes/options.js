@@ -105,7 +105,7 @@ router.get("/open/:eventId", async (req, res) => {
 
 module.exports = router;
 
-// Alle options van een event
+// Alle options van een event (incl. status, voor admin)
 router.get("/:eventId", async (req, res) => {
 
     try {
@@ -116,7 +116,8 @@ router.get("/:eventId", async (req, res) => {
                 id,
                 description,
                 odds,
-                category
+                category,
+                status
             FROM options
             WHERE event_id = $1
             ORDER BY category, id;
@@ -135,5 +136,3 @@ router.get("/:eventId", async (req, res) => {
     }
 
 });
-
-module.exports = router;

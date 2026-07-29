@@ -2,11 +2,11 @@
 
 .container {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: 220px 1fr;
     gap: 20px;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 28px 32px 64px;
+    padding: 24px 28px 64px;
     align-items: start;
 }
 
@@ -22,15 +22,52 @@
 
 .site-header.admin-header .brand p { color: var(--red-500); }
 
+/* ---------- events sidebar (zelfde markup/gedrag als home.html) ---------- */
+
+aside .panel { padding-bottom: 8px; }
+
+#events {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#events button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--ink-300);
+    text-align: left;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+#events button:hover {
+    background: var(--navy-800);
+    color: var(--ink-050);
+}
+
+#events button.active {
+    background: var(--navy-800);
+    border-color: var(--red-500);
+    color: var(--red-500);
+}
+
+/* ---------- bets (zelfde opbouw als #options bij home.html, met status + acties) ---------- */
+
 main h2 { margin-bottom: 12px; }
 
-#bets {
+#options {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-#bets details {
+#options details {
     background: var(--navy-900);
     border: 1px solid var(--navy-800);
     border-radius: var(--radius);
@@ -38,9 +75,9 @@ main h2 { margin-bottom: 12px; }
     overflow: hidden;
 }
 
-#bets details[open] { border-color: var(--navy-700); }
+#options details[open] { border-color: var(--navy-700); }
 
-#bets summary {
+#options summary {
     list-style: none;
     cursor: pointer;
     padding: 14px 18px;
@@ -54,21 +91,21 @@ main h2 { margin-bottom: 12px; }
     justify-content: space-between;
 }
 
-#bets summary::-webkit-details-marker { display: none; }
+#options summary::-webkit-details-marker { display: none; }
 
-#bets summary::after {
+#options summary::after {
     content: '+';
     font-family: var(--font-mono);
     color: var(--ink-500);
     font-size: 16px;
 }
 
-#bets details[open] summary::after {
+#options details[open] summary::after {
     content: '\2212'; /* minus */
     color: var(--red-500);
 }
 
-#bets .bet {
+#options .bet {
     margin: 0 12px 12px;
     padding: 14px 16px;
     background: var(--navy-850);
@@ -76,21 +113,23 @@ main h2 { margin-bottom: 12px; }
     border-radius: var(--radius-sm);
 }
 
-#bets .bet-desc {
+#options details > .bet:last-child { margin-bottom: 14px; }
+
+#options .bet-desc {
     margin: 0 0 6px;
     font-weight: 600;
     font-size: 14px;
     color: var(--ink-050);
 }
 
-#bets .bet-odds {
+#options .bet-odds {
     margin: 0 0 6px;
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--ink-300);
 }
 
-#bets .bet-status {
+#options .bet-status {
     margin: 0 0 4px;
     display: inline-block;
     font-size: 10px;
@@ -100,17 +139,17 @@ main h2 { margin-bottom: 12px; }
     border-radius: 999px;
 }
 
-#bets .status-open { background: rgba(245,166,35,.15); color: var(--gold-400); }
-#bets .status-won { background: rgba(45,212,191,.15); color: var(--teal-400); }
-#bets .status-lost { background: rgba(229,72,77,.15); color: var(--red-500); }
+#options .status-open { background: rgba(245,166,35,.15); color: var(--gold-400); }
+#options .status-won { background: rgba(45,212,191,.15); color: var(--teal-400); }
+#options .status-lost { background: rgba(229,72,77,.15); color: var(--red-500); }
 
-#bets .bet-actions {
+#options .bet-actions {
     display: flex;
     gap: 10px;
     margin-top: 12px;
 }
 
-#bets .bet-actions button {
+#options .bet-actions button {
     flex: 1;
     background: var(--teal-400);
     color: var(--navy-950);
@@ -123,43 +162,34 @@ main h2 { margin-bottom: 12px; }
     transition: background .15s ease, transform .1s ease;
 }
 
-#bets .bet-actions button:hover { background: #57e6d2; transform: translateY(-1px); }
+#options .bet-actions button:hover { background: #57e6d2; transform: translateY(-1px); }
 
-#bets .bet-actions button.lost-button {
+#options .bet-actions button.lost-button {
     background: var(--red-500);
     color: #fff;
 }
 
-#bets .bet-actions button.lost-button:hover { background: #ff6b6f; }
-
-.account-box {
-    background: var(--navy-900);
-    border: 1px solid var(--navy-800);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-card);
-    padding: 22px;
-}
-
-.account-box h3 { font-size: 17px; margin-bottom: 6px; }
-
-#username {
-    font-family: var(--font-mono);
-    color: var(--red-500);
-    font-size: 13px;
-    margin: 0;
-}
+#options .bet-actions button.lost-button:hover { background: #ff6b6f; }
 
 @media (max-width: 900px) {
     .container { grid-template-columns: 1fr; padding: 20px 20px 40px; gap: 16px; }
     aside { order: -1; }
+
+    #events {
+        flex-direction: row;
+        flex-wrap: wrap;
+        overflow-x: auto;
+        padding: 12px;
+    }
+    #events button { flex: 0 0 auto; }
 }
 
 @media (max-width: 640px) {
     .container { padding: 16px 16px 32px; }
 
-    #bets summary { padding: 12px 14px; font-size: 13px; }
-    #bets .bet { margin: 0 10px 10px; padding: 12px 14px; }
+    #options summary { padding: 12px 14px; font-size: 13px; }
+    #options .bet { margin: 0 10px 10px; padding: 12px 14px; }
 
-    #bets .bet-actions { flex-direction: column; }
-    #bets .bet-actions button { width: 100%; min-height: 44px; }
+    #options .bet-actions { flex-direction: column; }
+    #options .bet-actions button { width: 100%; min-height: 44px; }
 }
