@@ -6,7 +6,7 @@ const pool = require("../database");
 router.get("/", async (req, res) => {
     try {
         const result = await pool.query(
-            "SELECT * FROM players"
+            "SELECT * FROM players ORDER BY points DESC"
         );
 
         res.json(result.rows);

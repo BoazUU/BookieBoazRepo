@@ -31,7 +31,7 @@ app.use("/players", playersRoute);
 app.use("/events", eventsRoute);
 app.use("/options", optionsRoute);
 app.use("/bets", betsRoute);
-app.use("/api/user/", accountRoute);
+app.use("/api/user", accountRoute);
 app.use("/api/login",  loginRoute);
 app.use("/api/admin", adminRoute);
 

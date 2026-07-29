@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bookie Boaz - Leaderboard</title>
+    <link rel="stylesheet" href="leaderboard.css">
+    <script src="redirect.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="header-left">
+
+        <div class="brand">
+            <div class="brand-mark">BB</div>
+            <div>
+                <h1>Bookie Boaz</h1>
+                <p>Leaderboard</p>
+            </div>
+        </div>
+
+        <div class="points-pill user-info">
+            <div>
+                <span class="user-name" id="headerPlayerName">...</span>
+            </div>
+            <div>
+                <span class="points-value" id="headerPlayerPoints">0</span>
+                <span class="points-label">punten</span>
+            </div>
+        </div>
+
+    </div>
+
+    <nav>
+        <button onclick="goTo('home.html')">Bets</button>
+        <button onclick="goTo('account.html')">Mijn account</button>
+        <button class="active" onclick="goTo('leaderboard.html')">Leaderboard</button>
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <section>
+        <h2>Ranglijst</h2>
+        <div id="leaderboard">
+            Leaderboard laden...
+        </div>
+    </section>
+
+</div>
+
+<script src="leaderboard.js"></script>
+
+</body>
+
+</html>

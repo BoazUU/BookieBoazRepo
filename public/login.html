@@ -21,33 +21,7 @@
 
 </div>
 
-<script>
-async function login() {
-
-    const username = document.getElementById("username").value;
-
-    if (username == "admin"){
-        window.location.href = `/admin.html`;
-        return;
-    }
-
-    const response = await fetch("/api/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            username: username
-        })
-    });
-
-    if (response.ok) {
-        window.location.href = `/home?username=${encodeURIComponent(username)}`;
-    } else {
-        alert("Er ging iets fout");
-    }
-}
-</script>
+<script src="login.js"></script>
 
 </body>
 </html>
