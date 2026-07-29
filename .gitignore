@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Environment variables (wachtwoorden, database links)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS bestanden
+.DS_Store
+Thumbs.db
+
+# Editor bestanden
+.vscode/
+
+# Test coverage
+coverage/
