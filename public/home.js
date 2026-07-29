@@ -1,6 +1,6 @@
 async function loadEvents(){
 
-    const response = await fetch("/events");
+    const response = await fetch("/events/withoptions");
 
     const events = await response.json();
 
@@ -40,7 +40,7 @@ async function loadEvents(){
 
 async function loadOptions(eventId) {
 
-    const response = await fetch(`/options/${eventId}`);
+    const response = await fetch(`/options/open/${eventId}`);
     const options = await response.json();
 
     renderOptions(options);
@@ -130,8 +130,6 @@ async function loadPlayer() {
 
 
     const player = await response.json();
-
-    console.log(player);
 
     document.getElementById("playerName").textContent = player.name;
     document.getElementById("playerPoints").textContent =player.points;
