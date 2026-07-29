@@ -27,10 +27,27 @@ section h2 { margin-bottom: 14px; }
     padding: 16px 18px;
 }
 
+#myBets .bet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#myBets .bet-category {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--gold-400);
+}
+
 #myBets .bet-event {
     display: block;
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: 15px;
     text-transform: uppercase;
     letter-spacing: .03em;
     color: var(--ink-050);
@@ -38,29 +55,60 @@ section h2 { margin-bottom: 14px; }
 }
 
 #myBets .bet-desc {
-    margin: 0 0 10px;
+    margin: 0 0 14px;
+    padding-bottom: 14px;
     font-size: 13px;
+    color: var(--ink-300);
+    border-bottom: 1px solid var(--navy-800);
+}
+
+#myBets .bet-stats {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#myBets .bet-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+#myBets .bet-stat-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink-300);
+}
+
+#myBets .bet-stat-value {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
     color: var(--ink-050);
 }
 
-#myBets .bet-stake,
-#myBets .bet-odds,
-#myBets .bet-payout {
-    margin: 0 0 4px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-300);
+#myBets .bet-stats .bet-stat:last-child {
+    align-items: flex-end;
+    text-align: right;
+}
+
+#myBets .bet-stats .bet-stat:last-child .bet-stat-value {
+    color: var(--teal-400);
 }
 
 #myBets .bet-status {
     display: inline-block;
     font-family: var(--font-body);
     font-size: 10px;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .08em;
     padding: 3px 9px;
     border-radius: 999px;
-    margin: 6px 0 0;
+    white-space: nowrap;
 }
 
 #myBets .status-open { background: rgba(245,166,35,.15); color: var(--gold-400); }
@@ -80,4 +128,5 @@ section h2 { margin-bottom: 14px; }
 
 @media (max-width: 420px) {
     #myBets { grid-template-columns: 1fr; }
+    #myBets .bet-stats { gap: 6px; }
 }

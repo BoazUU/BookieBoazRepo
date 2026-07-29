@@ -49,12 +49,26 @@ async function loadAccount() {
             div.className = "bet";
 
             div.innerHTML = `
+                <div class="bet-head">
+                    <span class="bet-category">${bet.category}</span>
+                    <span class="bet-status status-${bet.status}">${bet.status}</span>
+                </div>
                 <strong class="bet-event">${bet.event_name}</strong>
                 <p class="bet-desc">${bet.option_description}</p>
-                <p class="bet-stake">Inzet: ${bet.stake}</p>
-                <p class="bet-odds">Odds: ${bet.odds}</p>
-                <p class="bet-status status-${bet.status}">Status: ${bet.status}</p>
-                <p class="bet-payout">Uitbetaling: ${bet.payout}</p>
+                <div class="bet-stats">
+                    <div class="bet-stat">
+                        <span class="bet-stat-label">Inzet</span>
+                        <span class="bet-stat-value">${bet.stake}</span>
+                    </div>
+                    <div class="bet-stat">
+                        <span class="bet-stat-label">Odds</span>
+                        <span class="bet-stat-value">${bet.odds}</span>
+                    </div>
+                    <div class="bet-stat">
+                        <span class="bet-stat-label">Uitbetaling</span>
+                        <span class="bet-stat-value">${bet.payout}</span>
+                    </div>
+                </div>
             `;
 
             container.appendChild(div);

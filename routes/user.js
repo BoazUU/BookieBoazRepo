@@ -29,12 +29,13 @@ router.get("/", async (req, res) => {
         const betsResult = await pool.query(
             `
             SELECT
-                events.name AS event_name,
-                options.description AS option_description,
-                bets.stake,
-                bets.odds,
-                options.status AS status,
-                bets.stake * bets.odds AS payout
+            events.name AS event_name,
+            options.category AS category,
+            options.description AS option_description,
+            bets.stake,
+            bets.odds,
+            options.status AS status,
+            bets.stake * bets.odds AS payout
 
             FROM bets
 
