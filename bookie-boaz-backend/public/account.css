@@ -1,62 +1,83 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    background: #f4f5f7;
-}
-
-
-header {
-    background: #0057b8;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-
+@import url('styles.css');
 
 .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 32px 64px;
+}
+
+section h2 { margin-bottom: 14px; }
+
+/* ---------- mijn bets: verspreid in een grid i.p.v. lange lijst ---------- */
+
+#myBets {
     display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 20px;
-    padding: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    align-items: start;
+    color: var(--ink-300);
+    font-size: 13px;
 }
 
-
-main,
-aside {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
+#myBets .bet {
+    background: var(--navy-900);
+    border: 1px solid var(--navy-800);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 16px 18px;
 }
 
-
-.account-box {
-    background: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px;
+#myBets .bet-event {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--ink-050);
+    margin-bottom: 6px;
 }
 
-
-.bet {
-    padding: 12px;
-    margin-bottom: 10px;
-    background: #eee;
-    border-radius: 8px;
+#myBets .bet-desc {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--ink-050);
 }
 
-
-button {
-    width:100%;
-    padding:12px;
-    margin-top:15px;
-    background:#00a651;
-    color:white;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
+#myBets .bet-stake,
+#myBets .bet-odds,
+#myBets .bet-payout {
+    margin: 0 0 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-300);
 }
 
+#myBets .bet-status {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin: 6px 0 0;
+}
 
-button:hover {
-    opacity: 0.9;
+#myBets .status-open { background: rgba(245,166,35,.15); color: var(--gold-400); }
+#myBets .status-won { background: rgba(45,212,191,.15); color: var(--teal-400); }
+#myBets .status-lost { background: rgba(229,72,77,.15); color: var(--red-500); }
+
+@media (max-width: 760px) {
+    .container { padding: 20px 20px 40px; }
+    #myBets { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+}
+
+@media (max-width: 640px) {
+    .container { padding: 16px 16px 32px; }
+    #myBets { grid-template-columns: 1fr 1fr; gap: 10px; }
+    #myBets .bet { padding: 12px 14px; }
+}
+
+@media (max-width: 420px) {
+    #myBets { grid-template-columns: 1fr; }
 }

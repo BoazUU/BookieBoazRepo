@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bookie Boaz Login</title>
+    <link rel="stylesheet" href="login.css">
 </head>
 <body>
 
-<h1>Login</h1>
+<div class="login-card">
 
-<input id="username" placeholder="Username">
-<button onclick="login()">Login</button>
+    <div class="brand-mark">BB</div>
+    <h1>Bookie Boaz</h1>
+    <p class="tagline">Vakantie weddenschappen</p>
+
+    <label for="username">Gebruikersnaam</label>
+    <input id="username" placeholder="Jouw naam" autocomplete="username">
+
+    <button onclick="login()">Inloggen</button>
+
+</div>
 
 <script>
 async function login() {

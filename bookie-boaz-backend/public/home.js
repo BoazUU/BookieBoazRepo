@@ -18,7 +18,16 @@ async function loadEvents(){
         button.textContent=event.name;
 
 
-        button.onclick=()=>loadOptions(event.id);
+        button.onclick=()=>{
+
+            document.querySelectorAll("#events button.active")
+                .forEach(b => b.classList.remove("active"));
+
+            button.classList.add("active");
+
+            loadOptions(event.id);
+
+        };
 
 
         container.appendChild(button);
@@ -73,55 +82,8 @@ function renderOptions(options) {
             button.onclick = () => selectOption(
                 option.id,
                 option.description,
-                option.odds
-            );
-
-            details.appendChild(button);
-
-        });
-
-        container.appendChild(details);
-
-    }
-
-}
-
-function renderOptions(options) {
-
-    const container = document.getElementById("options");
-    container.innerHTML = "";
-
-    const categories = {};
-
-    options.forEach(option => {
-
-        if (!categories[option.category]) {
-            categories[option.category] = [];
-        }
-
-        categories[option.category].push(option);
-
-    });
-
-    for (const category in categories) {
-
-        const details = document.createElement("details");
-
-        const summary = document.createElement("summary");
-        summary.textContent = category;
-
-        details.appendChild(summary);
-
-        categories[category].forEach(option => {
-
-            const button = document.createElement("button");
-
-            button.textContent = `${option.description} (${option.odds})`;
-
-            button.onclick = () => selectOption(
-                option.id,
-                option.description,
-                option.odds
+                option.odds,
+                button
             );
 
             details.appendChild(button);
@@ -136,7 +98,7 @@ function renderOptions(options) {
 
 
 let selectedOption = null;
-function selectOption(id, description, odds){
+function selectOption(id, description, odds, buttonEl){
 
     selectedOption = id;
 
@@ -145,6 +107,13 @@ function selectOption(id, description, odds){
         ${description}<br>
         Odds: ${odds}
         `;
+
+    document.querySelectorAll("#options button.selected")
+        .forEach(b => b.classList.remove("selected"));
+
+    if (buttonEl) {
+        buttonEl.classList.add("selected");
+    }
 }
 
 async function loadPlayer() {
@@ -174,15 +143,9 @@ function showNotification(message, success = true) {
 
     notification.textContent = message;
 
-    notification.style.display = "block";
+    notification.className = success ? "success" : "error";
 
-    if (success) {
-        notification.style.backgroundColor = "#d4edda";
-        notification.style.color = "#155724";
-    } else {
-        notification.style.backgroundColor = "#f8d7da";
-        notification.style.color = "#721c24";
-    }
+    notification.style.display = "block";
 
 
     setTimeout(() => {
@@ -196,6 +159,11 @@ function showNotification(message, success = true) {
 
 async function placeBet(){
 
+    const button = document.getElementById("placeBetButton");
+
+    button.disabled = true;
+
+
     const username = new URLSearchParams(window.location.search)
         .get("username");
 
@@ -203,36 +171,77 @@ async function placeBet(){
     const stake = document.getElementById("stake").value;
 
 
-    const response = await fetch("/bets", {
+    try {
 
-        method: "POST",
+        const response = await fetch("/bets", {
 
-        headers: {
-            "Content-Type": "application/json",
-            "username": username
-        },
+            method: "POST",
 
-        body: JSON.stringify({
+            headers: {
+                "Content-Type": "application/json",
+                "username": username
+            },
 
-            option_id: selectedOption,
-            stake: stake,
-        })
+            body: JSON.stringify({
 
-    });
+                option_id: selectedOption,
+                stake: stake,
+            })
 
-    const result = await response.json();
+        });
 
-    if (response.ok) {
-        
-        showNotification("Bet geplaatst!");
-    
-    } else {
+        const result = await response.json();
 
-        showNotification("Er ging iets mis", false);
+        if (response.ok) {
+
+            showNotification("Bet geplaatst!");
+
+        } else {
+
+            showNotification("Er ging iets mis", false);
+
+        }
+
+        loadPlayer();
+
+    } finally {
+
+        startBetCooldown(button, 3);
 
     }
 
-    loadPlayer();
+}
+
+function startBetCooldown(button, seconds) {
+
+    const originalText = button.dataset.originalText || button.textContent;
+
+    button.dataset.originalText = originalText;
+
+
+    let remaining = seconds;
+
+    button.textContent = `Even geduld (${remaining}s)`;
+
+
+    const interval = setInterval(() => {
+
+        remaining--;
+
+        if (remaining <= 0) {
+
+            clearInterval(interval);
+
+            button.disabled = false;
+            button.textContent = originalText;
+
+        } else {
+
+            button.textContent = `Even geduld (${remaining}s)`;
+
+        }
+
+    }, 1000);
 
 }
 

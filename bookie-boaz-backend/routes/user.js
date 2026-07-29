@@ -48,6 +48,8 @@ router.get("/", async (req, res) => {
             ON options.event_id = events.id
 
             WHERE players.name = $1
+
+            ORDER BY bets.id, status ASC, events.name ASC
             `,
             [username]
 );

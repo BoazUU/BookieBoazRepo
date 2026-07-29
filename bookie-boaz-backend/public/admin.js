@@ -20,55 +20,82 @@ async function loadOptions() {
         }
 
 
+        const events = {};
+
         options.forEach(option => {
 
+            if (!events[option.event_name]) {
+                events[option.event_name] = [];
+            }
 
-            const div = document.createElement("div");
-
-            div.className = "bet";
-
-
-            div.innerHTML = `
-
-                <strong>${option.event_name}</strong>
-
-                <p>${option.description}</p>
-
-                <p>Odds: ${option.odds}</p>
-
-                <p>Status: ${option.status}</p>
-
-
-                ${
-                    option.status === "open"
-
-                    ?
-
-                    `
-                    <button onclick="approveOption(${option.id})">
-                        Uitgekomen
-                    </button>
-
-
-                    <button class="lost-button"
-                        onclick="rejectOption(${option.id})">
-                        Niet uitgekomen
-                    </button>
-                    `
-
-                    :
-
-                    ""
-
-                }
-
-            `;
-
-
-            container.appendChild(div);
-
+            events[option.event_name].push(option);
 
         });
+
+
+        for (const eventName in events) {
+
+            const details = document.createElement("details");
+            details.open = true;
+
+            const summary = document.createElement("summary");
+            summary.textContent = eventName;
+
+            details.appendChild(summary);
+
+            events[eventName].forEach(option => {
+
+                const div = document.createElement("div");
+
+                div.className = "bet";
+
+
+                div.innerHTML = `
+
+                    <p class="bet-desc">${option.description}</p>
+
+                    <p class="bet-odds">Odds: ${option.odds}</p>
+
+                    <p class="bet-status status-${option.status}">Status: ${option.status}</p>
+
+
+                    ${
+                        option.status === "open"
+
+                        ?
+
+                        `
+                        <div class="bet-actions">
+                            <button onclick="approveOption(${option.id})">
+                                Uitgekomen
+                            </button>
+
+
+                            <button class="lost-button"
+                                onclick="rejectOption(${option.id})">
+                                Niet uitgekomen
+                            </button>
+                        </div>
+                        `
+
+                        :
+
+                        ""
+
+                    }
+
+                `;
+
+
+                details.appendChild(div);
+
+
+            });
+
+
+            container.appendChild(details);
+
+        }
 
 
     }
@@ -95,8 +122,6 @@ async function approveOption(id) {
 
 }
 
-
-
 async function rejectOption(id) {
 
 
@@ -104,8 +129,6 @@ async function rejectOption(id) {
 
 
 }
-
-
 
 async function updateOption(id, result) {
 
@@ -132,7 +155,6 @@ async function updateOption(id, result) {
 
         loadOptions();
 
-
     }
     catch(error) {
 
@@ -145,7 +167,3 @@ async function updateOption(id, result) {
 
 
 }
-
-
-
-loadOptions();

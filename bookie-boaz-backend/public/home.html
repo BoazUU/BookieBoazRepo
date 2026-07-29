@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bookie Boaz</title>
     <link rel="stylesheet" href="home.css">
     <script src="redirect.js" defer></script>
@@ -10,22 +11,34 @@
 
 <body>
 
-<header>
+<header class="site-header">
 
-    <div>
-        <h1>Bookie Boaz</h1>
-        <p>Vakantie weddenschappen</p>
+    <div class="header-left">
+
+        <div class="brand">
+            <div class="brand-mark">BB</div>
+            <div>
+                <h1>Bookie Boaz</h1>
+                <p>Vakantie weddenschappen</p>
+            </div>
+        </div>
+
+        <div class="points-pill user-info">
+            <div>
+                <span class="user-name" id="playerName">...</span>
+            </div>
+            <div>
+                <span class="points-value" id="playerPoints">0</span>
+                <span class="points-label">punten</span>
+            </div>
+        </div>
+
     </div>
 
-    <div class="user-info">
-        <p><strong id="playerName">...</strong></p>
-        <p><span id="playerPoints">0</span> punten</p>
-    </div>
-
-    <div>
+    <nav>
+        <button class="active" onclick="goTo('home.html')">Bets</button>
         <button onclick="goTo('account.html')">Mijn account</button>
-        <button onclick="goTo('home.html')">Bets</button>
-    </div>
+    </nav>
 
 </header>
 
@@ -33,12 +46,15 @@
 <div class="container">
 
     <aside>
-        <h2>Events</h2>
-        <div id="events"></div>
+        <div class="panel">
+            <h2>Events</h2>
+            <div id="events"></div>
+        </div>
     </aside>
 
 
     <main>
+        <span class="eyebrow">Live &amp; binnenkort</span>
         <h2>Wedstrijden</h2>
         <div id="options"></div>
     </main>
@@ -46,25 +62,27 @@
 
     <section class="betslip">
 
-        <div id="notification"></div>   
-        
         <h2>Mijn inzet</h2>
 
-        <p id="selected">
-            Kies eerst een weddenschap
-        </p>
+        <div class="betslip-body">
 
+            <div id="notification"></div>
 
-        <input 
-            id="stake"
-            type="number"
-            placeholder="Aantal punten"
-        >
+            <p id="selected">
+                Kies eerst een weddenschap
+            </p>
 
+            <input
+                id="stake"
+                type="number"
+                placeholder="Aantal punten"
+            >
 
-        <button onclick="placeBet()">
-            Plaats bet
-        </button>
+            <button id="placeBetButton" onclick="placeBet()">
+                Plaats bet
+            </button>
+
+        </div>
 
     </section>
 
