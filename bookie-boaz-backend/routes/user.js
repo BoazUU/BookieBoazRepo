@@ -4,7 +4,6 @@ const pool = require("../database");
 
 
 router.get("/", async (req, res) => {
-
     const username = req.headers.username;
 
     try {
@@ -18,7 +17,6 @@ router.get("/", async (req, res) => {
             `,
             [username]
         );
-
 
         if (playerResult.rows.length === 0) {
             return res.status(404).json({

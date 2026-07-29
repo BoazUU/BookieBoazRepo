@@ -33,9 +33,39 @@ router.get("/", async (req, res) => {
     }
 });
 
+// Alle options van een event
+router.get("/:eventId", async (req, res) => {
+
+    try {
+
+        const result = await pool.query(
+            `
+            SELECT
+                id,
+                description,
+                odds,
+                category
+            FROM options
+            WHERE event_id = $1
+            ORDER BY category, id;
+            `,
+            [req.params.eventId]
+        );
+
+        res.json(result.rows);
+        
+
+    } catch (err) {
+
+        console.error(err);
+        res.status(500).json({ error: "Database fout" });
+
+    }
+
+});
 
 
-// Alle onuitgekomen best ophalen
+// Alle onuitgekomen options ophalen
 router.get("/open", async (req, res) => {
 
     try {

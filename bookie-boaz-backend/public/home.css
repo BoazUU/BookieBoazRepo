@@ -69,3 +69,30 @@ button {
     border-radius:5px;
     cursor:pointer;
 }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    background-color: #222;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.user-info p {
+    margin: 5px;
+}
+
+#notification {
+    display: none;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}

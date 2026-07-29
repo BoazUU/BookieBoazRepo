@@ -29,40 +29,113 @@ async function loadEvents(){
 }
 
 
-async function loadOptions(){
+async function loadOptions(eventId) {
 
-    const response = await fetch("/options");
-
+    const response = await fetch(`/options/${eventId}`);
     const options = await response.json();
 
+    renderOptions(options);
 
-    document.getElementById("options").innerHTML =
-        options.map(option =>
-            `
-            <div class="option">
+}
 
-                <span>
-                    ${option.event}<br>
-                    ${option.description}
-                </span>
+function renderOptions(options) {
 
-                <span 
-                    class="odds"
-                    onclick="selectOption(${option.id}, '${option.description}', ${option.odds})">
-                    ${option.odds}
-                </span>
+    const container = document.getElementById("options");
+    container.innerHTML = "";
 
-            </div>
-            `
-        ).join("");
+    const categories = {};
+
+    options.forEach(option => {
+
+        if (!categories[option.category]) {
+            categories[option.category] = [];
+        }
+
+        categories[option.category].push(option);
+
+    });
+
+    for (const category in categories) {
+
+        const details = document.createElement("details");
+
+        const summary = document.createElement("summary");
+        summary.textContent = category;
+
+        details.appendChild(summary);
+
+        categories[category].forEach(option => {
+
+            const button = document.createElement("button");
+
+            button.textContent = `${option.description} (${option.odds})`;
+
+            button.onclick = () => selectOption(
+                option.id,
+                option.description,
+                option.odds
+            );
+
+            details.appendChild(button);
+
+        });
+
+        container.appendChild(details);
+
+    }
+
+}
+
+function renderOptions(options) {
+
+    const container = document.getElementById("options");
+    container.innerHTML = "";
+
+    const categories = {};
+
+    options.forEach(option => {
+
+        if (!categories[option.category]) {
+            categories[option.category] = [];
+        }
+
+        categories[option.category].push(option);
+
+    });
+
+    for (const category in categories) {
+
+        const details = document.createElement("details");
+
+        const summary = document.createElement("summary");
+        summary.textContent = category;
+
+        details.appendChild(summary);
+
+        categories[category].forEach(option => {
+
+            const button = document.createElement("button");
+
+            button.textContent = `${option.description} (${option.odds})`;
+
+            button.onclick = () => selectOption(
+                option.id,
+                option.description,
+                option.odds
+            );
+
+            details.appendChild(button);
+
+        });
+
+        container.appendChild(details);
+
+    }
 
 }
 
 
-
 let selectedOption = null;
-
-
 function selectOption(id, description, odds){
 
     selectedOption = id;
@@ -74,6 +147,51 @@ function selectOption(id, description, odds){
         `;
 }
 
+async function loadPlayer() {
+
+    const params = new URLSearchParams(window.location.search);
+    const username = params.get("username");
+
+
+    const response = await fetch("/api/user", {
+        headers: {
+            username: username
+        }
+    });
+
+
+    const player = await response.json();
+
+    console.log(player);
+
+    document.getElementById("playerName").textContent = player.name;
+    document.getElementById("playerPoints").textContent =player.points;
+}
+
+function showNotification(message, success = true) {
+
+    const notification = document.getElementById("notification");
+
+    notification.textContent = message;
+
+    notification.style.display = "block";
+
+    if (success) {
+        notification.style.backgroundColor = "#d4edda";
+        notification.style.color = "#155724";
+    } else {
+        notification.style.backgroundColor = "#f8d7da";
+        notification.style.color = "#721c24";
+    }
+
+
+    setTimeout(() => {
+
+        notification.style.display = "none";
+
+    }, 3000);
+
+}
 
 
 async function placeBet(){
@@ -102,12 +220,22 @@ async function placeBet(){
 
     });
 
-
     const result = await response.json();
 
-    console.log(result);
+    if (response.ok) {
+        
+        showNotification("Bet geplaatst!");
+    
+    } else {
+
+        showNotification("Er ging iets mis", false);
+
+    }
+
+    loadPlayer();
 
 }
 
+loadPlayer();
 loadEvents();
-loadOptions();
+loadOptions(1);

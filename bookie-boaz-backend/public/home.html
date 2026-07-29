@@ -11,10 +11,22 @@
 <body>
 
 <header>
-    <h1>Bookie Boaz</h1>
-    <p>Vakantie weddenschappen</p>
-    <button onclick="goTo('account.html')">Mijn account</button>
-    <button onclick="goTo('home.html')">Bets</button>
+
+    <div>
+        <h1>Bookie Boaz</h1>
+        <p>Vakantie weddenschappen</p>
+    </div>
+
+    <div class="user-info">
+        <p><strong id="playerName">...</strong></p>
+        <p><span id="playerPoints">0</span> punten</p>
+    </div>
+
+    <div>
+        <button onclick="goTo('account.html')">Mijn account</button>
+        <button onclick="goTo('home.html')">Bets</button>
+    </div>
+
 </header>
 
 
@@ -34,6 +46,8 @@
 
     <section class="betslip">
 
+        <div id="notification"></div>   
+        
         <h2>Mijn inzet</h2>
 
         <p id="selected">
