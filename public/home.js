@@ -205,9 +205,7 @@ async function placeBet(){
     } finally {
 
         startBetCooldown(button, 3);
-
     }
-
 }
 
 function startBetCooldown(button, seconds) {
@@ -232,6 +230,7 @@ function startBetCooldown(button, seconds) {
 
             button.disabled = false;
             button.textContent = originalText;
+            location.reload();
 
         } else {
 
@@ -240,7 +239,6 @@ function startBetCooldown(button, seconds) {
         }
 
     }, 1000);
-
 }
 
 loadPlayer();

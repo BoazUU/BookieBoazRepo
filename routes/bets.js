@@ -324,8 +324,8 @@ router.post("/", async (req, res) => {
         const categoryOptions = categoryOptionsResult.rows;
         const otherOptions = categoryOptions.filter(o => o.id !== chosenOption.id);
 
-        const MIN_ODDS = 1.01;
-        const MAX_ODDS = 50;
+        const MIN_ODDS = 1.00;
+        const MAX_ODDS = 1_000_000_000;
 
         const clampRaw = (val) => Math.max(MIN_ODDS, Math.min(MAX_ODDS, val));
         const displayOdds = (val) => Math.round(val * 100) / 100;
@@ -365,6 +365,8 @@ router.post("/", async (req, res) => {
                 `,
                 [newOtherRaw, displayOdds(newOtherRaw), randomOther.id]
             );
+            
+            console.log(randomOther)
         }
 
 

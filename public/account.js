@@ -66,7 +66,7 @@ async function loadAccount() {
                     </div>
                     <div class="bet-stat">
                         <span class="bet-stat-label">Uitbetaling</span>
-                        <span class="bet-stat-value">${bet.payout}</span>
+                        <span class="bet-stat-value status-${bet.status}">${bet.payout}</span>
                     </div>
                 </div>
             `;

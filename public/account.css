@@ -95,9 +95,17 @@ section h2 { margin-bottom: 14px; }
     text-align: right;
 }
 
-#myBets .bet-stats .bet-stat:last-child .bet-stat-value {
-    color: var(--teal-400);
+#myBets .bet-stat-value.status-open,
+#myBets .bet-stat-value.status-won,
+#myBets .bet-stat-value.status-lost {
+    background: none;
+    padding: 0;
+    border-radius: 0;
 }
+
+#myBets .bet-stat-value.status-open { color: var(--gold-400); }
+#myBets .bet-stat-value.status-won { color: var(--teal-400); }
+#myBets .bet-stat-value.status-lost { color: var(--red-500); }
 
 #myBets .bet-status {
     display: inline-block;
