@@ -25,14 +25,34 @@ CREATE TABLE events (
 
 
 -- Mogelijke weddenschappen
+-- Mogelijke weddenschappen
 CREATE TABLE options (
     id SERIAL PRIMARY KEY,
     event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
     description VARCHAR(100) NOT NULL,
-    odds DECIMAL(5,2) NOT NULL,
+    odds DECIMAL(10,2) NOT NULL,
+    raw_odds DOUBLE PRECISION NOT NULL DEFAULT 0,
     category VARCHAR(50) NOT NULL,
     status VARCHAR(20) DEFAULT 'open'
 );
+
+-- raw_odds initialiseren op basis van odds, zodat ze bij start gelijk staan
+UPDATE options SET raw_odds = odds::double precision;
+
+-- Trigger: raw_odds automatisch gelijkstellen aan odds bij elke nieuwe insert,
+-- zodat dit niet meer los in elke seed/insert meegegeven hoeft te worden.
+CREATE OR REPLACE FUNCTION sync_raw_odds()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.raw_odds := NEW.odds::double precision;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_sync_raw_odds
+    BEFORE INSERT ON options
+    FOR EACH ROW
+    EXECUTE FUNCTION sync_raw_odds();
 
 
 -- Geplaatste bets
