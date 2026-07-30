@@ -13,17 +13,16 @@ INSERT INTO events (name) VALUES
 -- 2. Options
 -- Event: Risk
 INSERT INTO options (event_id, description, odds, category) VALUES
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Alrik', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Boaz', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Danika', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Danny', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Emile', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Farah', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Ruben', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Wim', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Tim', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Sebastiaan', 1.00, 'Winnaar'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Iemand', 1.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Alrik', 8.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Boaz', 4.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Danika', 100.00 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Danny', 30.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Emile', 45.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Farah', 75.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Ruben', 6.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Wim', 10.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Tim', 3.00, 'Winnaar'),
+    ((SELECT id FROM events WHERE name = 'Risk'), 'Sebastiaan', 1.50, 'Winnaar'),
     ((SELECT id FROM events WHERE name = 'Risk'), 'Alrik', 1.00, 'Eerste eruit'),
     ((SELECT id FROM events WHERE name = 'Risk'), 'Boaz', 1.00, 'Eerste eruit'),
     ((SELECT id FROM events WHERE name = 'Risk'), 'Danika', 1.00, 'Eerste eruit'),
@@ -34,7 +33,6 @@ INSERT INTO options (event_id, description, odds, category) VALUES
     ((SELECT id FROM events WHERE name = 'Risk'), 'Wim', 1.00, 'Eerste eruit'),
     ((SELECT id FROM events WHERE name = 'Risk'), 'Tim', 1.00, 'Eerste eruit'),
     ((SELECT id FROM events WHERE name = 'Risk'), 'Sebastiaan', 1.00, 'Eerste eruit'),
-    ((SELECT id FROM events WHERE name = 'Risk'), 'Iemand', 1.00, 'Eerste eruit');
 
 -- Event: Beermile
 INSERT INTO options (event_id, description, odds, category) VALUES
